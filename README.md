@@ -1,44 +1,10 @@
 # quip
 
-An [OpenCode](https://opencode.ai) custom command that saves quick excerpts and takeaways from AI conversations to your Obsidian vault.
+Save conversation excerpts to Obsidian with a single OpenCode command.
 
-## What it does
+## How it works
 
-During a conversation with OpenCode, run `/quip` to extract a specific answer, decision, code snippet, or insight and append it to a `Quips.md` file in your Obsidian vault. Each entry is timestamped and titled automatically.
-
-## Install
-
-Copy `commands/quip.md` to your OpenCode commands directory:
-
-**Global** (available in all projects):
-
-```
-# Linux / macOS
-cp commands/quip.md ~/.config/opencode/commands/
-
-# Windows
-copy commands\quip.md %USERPROFILE%\.config\opencode\commands\
-```
-
-**Per-project** (available only in that project):
-
-```
-cp commands/quip.md .opencode/commands/
-```
-
-## Configure
-
-Open your installed copy of `quip.md` and replace `<VAULT_PATH>` with the path to your Obsidian vault's target directory. For example:
-
-```
-# Before
-**Append** to `<VAULT_PATH>/Quips.md`
-
-# After (example)
-**Append** to `/home/you/ObsidianVault/AI Discussion/Quips.md`
-```
-
-## Usage
+Type `/quip` during an OpenCode session to grab part of the conversation and append it to a `Quips.md` file in your Obsidian vault. The command extracts the relevant section, adds a title and date, and writes it to the file.
 
 ```
 /quip the cors fix
@@ -46,7 +12,7 @@ Open your installed copy of `quip.md` and replace `<VAULT_PATH>` with the path t
 /quip that last thing
 ```
 
-The command extracts the relevant part of the conversation and appends it to your `Quips.md` file in this format:
+Each entry looks like this:
 
 ```markdown
 ---
@@ -59,7 +25,39 @@ when credentials are involved. The preflight `OPTIONS` handler also
 needs to return the same header...
 ```
 
-## Learn more
+## Install
+
+Copy `commands/quip.md` to your OpenCode commands directory.
+
+**Global** (available in all projects):
+
+```sh
+# Linux / macOS
+cp commands/quip.md ~/.config/opencode/commands/
+
+# Windows
+copy commands\quip.md %USERPROFILE%\.config\opencode\commands\
+```
+
+**Per-project:**
+
+```sh
+cp commands/quip.md .opencode/commands/
+```
+
+## Configure
+
+Open your copy of `quip.md` and replace `<VAULT_PATH>` with the actual path to your Obsidian vault directory:
+
+```
+# Before
+**Append** to `<VAULT_PATH>/Quips.md`
+
+# After
+**Append** to `/home/you/ObsidianVault/AI Discussion/Quips.md`
+```
+
+## Links
 
 - [OpenCode custom commands](https://opencode.ai/docs/commands/)
 - [OpenCode docs](https://opencode.ai/docs/)
